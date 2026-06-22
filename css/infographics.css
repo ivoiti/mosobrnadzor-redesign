@@ -1,0 +1,107 @@
+/* =========================================================
+   Инфографика и доп. компоненты (вольности под гос-тему).
+   Подключается дополнительно к styles.css.
+   ========================================================= */
+
+:root {
+  /* Вторичные оттенки — только для меток и инфографики */
+  --c-blue:   #2a648a;  --c-blue-s:   #e7eff5;
+  --c-teal:   #2f9c95;  --c-teal-s:   #e2f2f0;
+  --c-indigo: #4d5fb0;  --c-indigo-s: #e9ebf7;
+  --c-gold:   #e0a32e;  --c-gold-s:   #fbf1dc;
+  --c-red:    #e23b2e;  --c-red-s:    #fdeceb;
+  --c-green:  #2f9e63;  --c-green-s:  #e4f4ec;
+}
+
+/* «Документальный» паттерн-сетка для фонов (деликатно) */
+.bg-guilloche {
+  background-image:
+    linear-gradient(rgba(42,100,138,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42,100,138,.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---------- Палитра (для гайда) ---------- */
+.sg-palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.sw { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: #fff; box-shadow: var(--shadow-1); }
+.sw__chip { height: 84px; }
+.sw__meta { padding: 12px 14px; }
+.sw__name { font-weight: 700; font-size: 14.5px; }
+.sw__hex { font-size: 13px; color: var(--ink-3); font-family: ui-monospace, "Cascadia Code", monospace; }
+
+/* ---------- Шкала типографики (для гайда) ---------- */
+.sg-type > * { margin: 0 0 14px; }
+.sg-type .label { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-500); }
+
+/* ---------- Пошаговый процесс ---------- */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; position: relative; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: 24px 22px; position: relative; transition: .2s; }
+.step:hover { box-shadow: var(--shadow-2); transform: translateY(-3px); }
+.step__n { width: 42px; height: 42px; border-radius: 12px; background: var(--brand-600); color: #fff; font-weight: 800; font-size: 18px; display: grid; place-items: center; margin-bottom: 14px; }
+.step:nth-child(2) .step__n { background: var(--c-teal); }
+.step:nth-child(3) .step__n { background: var(--c-indigo); }
+.step:nth-child(4) .step__n { background: var(--c-gold); }
+.step:nth-child(5) .step__n { background: var(--c-green); }
+.step h4 { font-size: 16.5px; font-weight: 700; margin: 0 0 6px; }
+.step p { font-size: 14px; color: var(--ink-2); margin: 0; }
+
+/* ---------- Кольцевой индикатор (самоаудит) ---------- */
+.donut-row { display: flex; gap: 28px; flex-wrap: wrap; }
+.donut { --p: 72; --c: var(--c-green); width: 132px; text-align: center; }
+.donut__ring { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--bg-3) 0); position: relative; }
+.donut__ring::before { content: ""; position: absolute; inset: 13px; background: #fff; border-radius: 50%; }
+.donut__val { position: relative; font-size: 28px; font-weight: 800; color: var(--ink); }
+.donut__lbl { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+/* ---------- Чек-лист готовности ---------- */
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.checklist li { display: flex; gap: 13px; align-items: flex-start; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 15px; }
+.checklist .mark { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.checklist .ok .mark { background: var(--c-green-s); color: var(--c-green); }
+.checklist .no .mark { background: var(--c-red-s); color: var(--c-red); }
+.checklist .mark svg { width: 15px; height: 15px; }
+
+/* ---------- Факты-плашки ---------- */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.fact { padding: 24px; border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; }
+.fact__ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; }
+.fact__ic svg { width: 23px; height: 23px; }
+.fact__n { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.fact__l { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+.fact--blue   .fact__ic { background: var(--c-blue-s);   color: var(--c-blue); }
+.fact--teal   .fact__ic { background: var(--c-teal-s);   color: var(--c-teal); }
+.fact--gold   .fact__ic { background: var(--c-gold-s);   color: var(--c-gold); }
+.fact--indigo .fact__ic { background: var(--c-indigo-s); color: var(--c-indigo); }
+
+/* ---------- Цветные метки разделов ---------- */
+.cat { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: var(--r-pill); }
+.cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.cat--blue   { color: var(--c-blue);   background: var(--c-blue-s); }
+.cat--teal   { color: var(--c-teal);   background: var(--c-teal-s); }
+.cat--indigo { color: var(--c-indigo); background: var(--c-indigo-s); }
+.cat--gold   { color: #9c6f12;         background: var(--c-gold-s); }
+.cat--red    { color: var(--c-red);    background: var(--c-red-s); }
+.cat--green  { color: var(--c-green);  background: var(--c-green-s); }
+
+/* ---------- Выноска / важная заметка ---------- */
+.callout { display: flex; gap: 15px; padding: 20px 22px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--bg-2); }
+.callout__ic { width: 40px; height: 40px; border-radius: 11px; flex: none; display: grid; place-items: center; }
+.callout__ic svg { width: 21px; height: 21px; }
+.callout h4 { font-size: 16px; margin: 0 0 4px; }
+.callout p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.callout--info    { background: var(--c-blue-s);  border-color: #cfe0ec; }
+.callout--info    .callout__ic { background: var(--c-blue);  color: #fff; }
+.callout--warning { background: var(--c-gold-s);  border-color: #f0dcae; }
+.callout--warning .callout__ic { background: var(--c-gold);  color: #fff; }
+.callout--success { background: var(--c-green-s); border-color: #bfe6d0; }
+.callout--success .callout__ic { background: var(--c-green); color: #fff; }
+
+/* ---------- Таймлайн ---------- */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: var(--brand-100); }
+.tl-item { position: relative; padding-bottom: 26px; }
+.tl-item::before { content: ""; position: absolute; left: -27px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--brand-500); }
+.tl-item h4 { font-size: 16px; margin: 0 0 4px; }
+.tl-item .tl-date { font-size: 13px; font-weight: 700; color: var(--brand-500); }
+.tl-item p { font-size: 14px; color: var(--ink-2); margin: 4px 0 0; }

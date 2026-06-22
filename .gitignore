@@ -1,0 +1,11 @@
+# Справочные копии исходного сайта (нужен только логотип и mgpu.png)
+assets/site/*.html
+assets/site/css_*.css
+
+# Системное
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Локальные настройки превью
+.claude/
